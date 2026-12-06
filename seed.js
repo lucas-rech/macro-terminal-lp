@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { closeDatabase, connectDatabase } from './src/config/database.js';
 import { popularAvaliacoesIniciaisService } from './src/services/avaliacaoService.js';
+import { popularPrecoInicialService } from './src/services/precoService.js';
 
 export function getAvaliacoesIniciais() {
   return [
@@ -33,10 +34,25 @@ export function getAvaliacoesIniciais() {
   ];
 }
 
+export function getPrecoInicial() {
+  return {
+    oldPrice: '1.072',
+    newPrice: '497',
+    ativo: true,
+  };
+}
+
 export async function seedInitialAvaliacoes() {
   const { inseridas } = await popularAvaliacoesIniciaisService(getAvaliacoesIniciais());
   if (inseridas > 0) {
     console.log(`[Seed] ${inseridas} avaliações iniciais inseridas no MongoDB.`);
+  }
+}
+
+export async function seedInitialPreco() {
+  const { inserido } = await popularPrecoInicialService(getPrecoInicial());
+  if (inserido) {
+    console.log('[Seed] Preço promocional inicial inserido na coleção "precos".');
   }
 }
 
@@ -57,8 +73,17 @@ export async function runSeedScript() {
     } else {
       console.log(`[Seed] ${inseridas} avaliações inseridas com sucesso!`);
     }
+
+    const precoResult = await popularPrecoInicialService(getPrecoInicial());
+    if (precoResult.existentes > 0) {
+      console.log(
+        `[Seed] A coleção "precos" já possui ${precoResult.existentes} registro(s). Nenhuma duplicata inserida.`
+      );
+    } else {
+      console.log('[Seed] Preço inicial inserido com sucesso na coleção "precos"!');
+    }
   } catch (err) {
-    console.error('[Seed] Erro ao popular avaliações:', err.message);
+    console.error('[Seed] Erro ao popular dados iniciais:', err.message);
     process.exitCode = 1;
   } finally {
     await closeDatabase();
