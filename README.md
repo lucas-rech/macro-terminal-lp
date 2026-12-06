@@ -5,7 +5,8 @@
 Landing page responsiva desenvolvida com **HTML5, CSS3, JavaScript Vanilla (ES Modules) e Bootstrap 5**, integrada a uma API **Node.js (ES Modules com `export function`) + Express + Driver oficial do MongoDB (`mongodb` / `MongoClient`, sem Mongoose)** organizada em camadas **Models, Services e Routes**:
 
 1. **Avaliações de clientes** (`avaliacoes` no MongoDB): carregadas dinamicamente na seção *Confiança* (`GET /api/avaliacoes`), com opção de cadastrar novas avaliações via modal (`POST /api/avaliacoes`).
-2. **Formulário de contato** (`contatos` no MongoDB): localizado na última seção antes do rodapé, validado com Bootstrap 5 e salvo diretamente na coleção `contatos` (`POST /api/contatos`).
+2. **Preços do plano** (`precos` no MongoDB): valor original (`oldPrice`) e promocional (`newPrice`) carregados dinamicamente na seção de planos (`GET /api/precos`) e atualizáveis via API (`PUT /api/precos`).
+3. **Formulário de contato** (`contatos` no MongoDB): localizado na última seção antes do rodapé, validado com Bootstrap 5 e salvo diretamente na coleção `contatos` (`POST /api/contatos`).
 
 ---
 
@@ -18,13 +19,16 @@ macro-terminal-lp/
 │   │   └── database.js            # Conexão com o MongoDB via MongoClient
 │   ├── models/
 │   │   ├── Avaliacao.js           # Estrutura do documento e acesso à coleção "avaliacoes"
-│   │   └── Contato.js             # Estrutura do documento e acesso à coleção "contatos"
+│   │   ├── Contato.js             # Estrutura do documento e acesso à coleção "contatos"
+│   │   └── Preco.js               # Estrutura do documento e acesso à coleção "precos"
 │   ├── services/
 │   │   ├── avaliacaoService.js    # Regras de negócio e validação de avaliações
-│   │   └── contatoService.js      # Regras de negócio e validação de contatos
+│   │   ├── contatoService.js      # Regras de negócio e validação de contatos
+│   │   └── precoService.js        # Regras de negócio e validação de preços
 │   ├── routes/
 │   │   ├── avaliacoes.js          # Camada HTTP (GET/POST /api/avaliacoes)
-│   │   └── contatos.js            # Camada HTTP (GET/POST /api/contatos)
+│   │   ├── contatos.js            # Camada HTTP (GET/POST /api/contatos)
+│   │   └── precos.js              # Camada HTTP (GET/PUT /api/precos)
 │   └── server.js                  # Servidor Express (API + arquivos estáticos de public/)
 ├── public/
 │   ├── index.html                 # Landing page (HTML5 + Bootstrap 5)
@@ -85,4 +89,6 @@ Acesse em: **http://localhost:3000**
 | `POST` | `/api/avaliacoes` | Salva uma nova avaliação na coleção `avaliacoes` |
 | `GET` | `/api/contatos` | Lista os contatos salvos na coleção `contatos` |
 | `POST` | `/api/contatos` | Salva um novo envio do formulário na coleção `contatos` |
+| `GET` | `/api/precos` | Retorna o preço original e promocional ativo da coleção `precos` |
+| `PUT` | `/api/precos` | Atualiza os preços (`oldPrice`, `newPrice`) na coleção `precos` |
 | `GET` | `/api/health` | Verifica status do servidor e conexão com o MongoDB |
