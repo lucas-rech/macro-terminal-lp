@@ -1,10 +1,3 @@
-/* ==========================================================================
-   MacroTerminal Landing Page — Vanilla JS (ES Modules) + Bootstrap 5 + MongoDB API
-   - Carrega e publica avaliações (GET / POST /api/avaliacoes)
-   - Envia formulário de contato para o MongoDB (POST /api/contatos)
-   - Interações de CTA e Modais legais
-   ========================================================================== */
-
 import { initCharts } from './charts.js';
 
 // ==================== UTILITÁRIOS ====================
@@ -328,12 +321,34 @@ export function setupInteractions() {
   }
 }
 
+// ==================== PREÇOS (MONGODB) ====================
+export async function setPrices() {
+  const oldPriceEl = document.getElementById('pricing-old-price');
+  const currentPriceEl = document.getElementById('pricing-current-price');
+  if (!oldPriceEl && !currentPriceEl) return;
+
+  try {
+    const response = await fetch('/api/precos');
+    if (!response.ok) return;
+
+    const payload = await response.json();
+    const oldPrice = payload?.data?.oldPrice;
+    const newPrice = payload?.data?.newPrice;
+
+    if (oldPrice && oldPriceEl) oldPriceEl.textContent = `R$${oldPrice}`;
+    if (newPrice && currentPriceEl) currentPriceEl.textContent = `R$${newPrice}`;
+  } catch {
+    // Mantém os preços padrão do HTML caso a API esteja indisponível
+  }
+}
+
 export function initApp() {
   initCharts();
   carregarAvaliacoes();
   setupAvaliacaoForm();
   setupContatoForm();
   setupInteractions();
+  setPrices();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
