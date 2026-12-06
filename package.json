@@ -1,0 +1,18 @@
+{
+  "name": "macro-terminal-lp",
+  "version": "1.0.0",
+  "description": "Landing page MacroTerminal com HTML, CSS, JS Vanilla, Bootstrap 5 e integração direta com o driver oficial do MongoDB.",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
