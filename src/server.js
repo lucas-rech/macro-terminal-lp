@@ -4,9 +4,10 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { connectDatabase, isDatabaseConnected } from './config/database.js';
-import { seedInitialAvaliacoes } from '../seed.js';
+import { seedInitialAvaliacoes, seedInitialPreco } from '../seed.js';
 import { createAvaliacoesRouter } from './routes/avaliacoes.js';
 import { createContatosRouter } from './routes/contatos.js';
+import { createPrecosRouter } from './routes/precos.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,6 +24,7 @@ export function createApp() {
 
   app.use('/api/avaliacoes', createAvaliacoesRouter());
   app.use('/api/contatos', createContatosRouter());
+  app.use('/api/precos', createPrecosRouter());
 
   app.get('/api/health', (req, res) => {
     res.json({
@@ -47,8 +49,9 @@ export async function startServer() {
   if (connected) {
     try {
       await seedInitialAvaliacoes();
+      await seedInitialPreco();
     } catch (err) {
-      console.warn('[Seed] Aviso ao popular avaliações iniciais:', err.message);
+      console.warn('[Seed] Aviso ao popular dados iniciais:', err.message);
     }
   }
 
