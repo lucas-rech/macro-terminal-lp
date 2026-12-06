@@ -1,0 +1,297 @@
+{
+  "info": {
+    "_postman_id": "a7f3c9d2-8e4b-4c61-9b1f-5d2e8a4c109b",
+    "name": "MacroTerminal LP API",
+    "description": "Coleção Postman com todos os endpoints REST da landing page MacroTerminal (Avaliações, Contatos, Preços e Health Check).\n\nVariável `baseUrl`:\n- Produção (Railway): https://macro-terminal-lp-production.up.railway.app\n- Local: http://localhost:3000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://macro-terminal-lp-production.up.railway.app",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "description": "Verificação de saúde da aplicação e status da conexão com o MongoDB.",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Retorna status ok e estado do MongoDB', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('status', 'ok');",
+                  "  pm.expect(json).to.have.property('mongodb');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            },
+            "description": "Retorna o status do servidor Express e se o MongoDB está conectado (`connected` ou `disconnected`)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Avaliações",
+      "description": "Operações na coleção `avaliacoes` do MongoDB.",
+      "item": [
+        {
+          "name": "GET Listar Avaliações",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Retorna lista de avaliações', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('total');",
+                  "  pm.expect(json.data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes?limit=12",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "avaliacoes"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "12",
+                  "description": "Quantidade máxima de avaliações retornadas (1 a 50)."
+                }
+              ]
+            },
+            "description": "Lista as avaliações mais recentes armazenadas na coleção `avaliacoes`."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Criar Avaliação",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Retorna avaliação criada com _id', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.have.property('_id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Mariana Souza\",\n  \"cargo\": \"Day Trader de Futuros e Opções\",\n  \"nota\": 5,\n  \"comentario\": \"O heatmap de fluxo de opções e o AI Analyst elevaram muito a clareza das minhas operações na abertura americana.\",\n  \"avatarUrl\": \"\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/avaliacoes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "avaliacoes"]
+            },
+            "description": "Valida e salva uma nova avaliação na coleção `avaliacoes` do MongoDB."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contatos",
+      "description": "Operações na coleção `contatos` do MongoDB (formulário de contato da landing page).",
+      "item": [
+        {
+          "name": "GET Listar Contatos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Retorna lista de contatos', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('total');",
+                  "  pm.expect(json.data).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/contatos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contatos"]
+            },
+            "description": "Lista os contatos recebidos pelo formulário e armazenados na coleção `contatos`."
+          },
+          "response": []
+        },
+        {
+          "name": "POST Enviar Contato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "pm.test('Retorna confirmação com id', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.have.property('id');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Lucas Almeida\",\n  \"email\": \"lucas.almeida@exemplo.com\",\n  \"telefone\": \"(11) 99999-9999\",\n  \"assunto\": \"Quero garantir o Plano Vitalício (R$497/mês)\",\n  \"mensagem\": \"Gostaria de tirar dúvidas sobre o acesso à sala de premarket e o fluxo de opções.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contatos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contatos"]
+            },
+            "description": "Valida e salva um novo contato na coleção `contatos` do MongoDB."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Preços",
+      "description": "Consulta e atualização dos preços exibidos na seção de planos (coleção `precos` no MongoDB).",
+      "item": [
+        {
+          "name": "GET Obter Preço Ativo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Retorna oldPrice e newPrice', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.have.property('oldPrice');",
+                  "  pm.expect(json.data).to.have.property('newPrice');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/precos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "precos"]
+            },
+            "description": "Retorna o preço original (`oldPrice`) e o preço promocional (`newPrice`) ativos no MongoDB."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Atualizar Preços",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Retorna preços atualizados', function () {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.data).to.have.property('oldPrice');",
+                  "  pm.expect(json.data).to.have.property('newPrice');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPrice\": \"1.072\",\n  \"newPrice\": \"497\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/precos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "precos"]
+            },
+            "description": "Atualiza (ou cria via upsert) o documento ativo de preços na coleção `precos` do MongoDB."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

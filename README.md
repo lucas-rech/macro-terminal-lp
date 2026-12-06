@@ -37,6 +37,8 @@ macro-terminal-lp/
 │   └── js/
 │       ├── charts.js              # Gráficos institucionais em Canvas 2D (ES Module)
 │       └── main.js                # Lógica Vanilla JS (ES Module, fetch API, validações, modais)
+├── docs/
+│   └── macro-terminal-lp.postman_collection.json  # Coleção Postman da API REST
 ├── seed.js                        # Script para popular avaliações iniciais no MongoDB
 ├── .env.example                   # Exemplo de variáveis de ambiente
 ├── package.json                   # Configurado com "type": "module", driver mongodb e src/server.js
