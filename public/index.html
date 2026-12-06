@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MacroTerminal — A Ferramenta Definitiva para Traders de Alto Nível</title>
+  <meta
+    name="description"
+    content="Dados institucionais, fluxo de opções (Gamma, Delta, Charm, Vanna), volatilidade GARCH e inteligência artificial em tempo real para Day Trade."
+  />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark py-3">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#logoGrad)" />
+              <path d="M6.5 15.5L10 11L13 13.5L17.5 8.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.5" r="1.5" fill="#fff" />
+              <defs>
+                <linearGradient id="logoGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1EA7FF" />
+                  <stop offset="1" stop-color="#0B6BF2" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">MacroTerminal</span>
+        </a>
+
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbar"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Abrir navegação"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+          <ul class="navbar-nav align-items-md-center gap-md-3 me-md-4 my-3 my-md-0">
+            <li class="nav-item">
+              <a class="nav-link nav-link-subtle" href="#recursos">Recursos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-subtle" href="#plataforma">Plataforma</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-subtle" href="#avaliacoes">Avaliações</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-subtle" href="#contato">Contato</a>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <a href="#planos" class="btn btn-cta-blue rounded-pill px-4 fw-semibold">
+              Assine agora
+            </a>
+            <div class="d-flex align-items-center gap-2 social-icons">
+              <a href="#contato" class="social-link" aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="#contato" class="social-link" aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== SEÇÃO 1: HERO & 9 CARDS DE RECURSOS ==================== -->
+    <section id="inicio" class="hero-features-section py-5">
+      <div class="container py-lg-4" id="recursos">
+        <div class="text-center hero-header mx-auto mb-5">
+          <h1 class="hero-title mb-2">A ferramenta definitiva para traders de alto nível</h1>
+          <p class="hero-subtitle mb-1">Dados, inteligência artificial e fluxo institucional</p>
+          <p class="hero-highlight mb-4">Tudo em um só lugar!</p>
+
+          <div class="hero-pill-bar mx-auto">
+            Análise quantitativa de opções, fluxo institucional e IA em tempo real
+          </div>
+        </div>
+
+        <!-- Grid 3x3 dos 9 recursos -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 features-grid">
+          <!-- Card 1 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M28.5 7.5C23.2 8.2 17.8 11.4 14.2 16.5L10.5 17.2L8 21.5L13.2 23.2L16.8 26.8L18.5 32L22.8 29.5L23.5 25.8C28.6 22.2 31.8 16.8 32.5 11.5C32.7 9.4 30.6 7.3 28.5 7.5Z" stroke="#1888F8" stroke-width="2" stroke-linejoin="round" />
+                    <circle cx="24.5" cy="15.5" r="2.5" stroke="#1888F8" stroke-width="2" />
+                    <path d="M10 29L13.5 25.5" stroke="#1888F8" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Fluxo Institucional em Tempo Real</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Visualize o <strong>fluxo de opções</strong> como os grandes players veem:
+                </p>
+                <ul class="feature-list">
+                  <li>Índice Put-Call, Gamma, Delta, Charm e Vanna ao vivo</li>
+                  <li>Identifique zonas críticas e movimentos ocultos antes do mercado</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Domine o jogo antes que o institucional faça a próxima jogada.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M14 9V28M14 9L9 14M14 9L19 14" stroke="#1888F8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M26 31V12M26 31L21 26M26 31L31 26" stroke="#1888F8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Volatilidade como Vantagem Estratégica</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Controle o caos com ferramentas que <strong>transformam volatilidade</strong> em oportunidade:
+                </p>
+                <ul class="feature-list">
+                  <li>Volatility Context Index</li>
+                  <li>GARCH Volatility Model</li>
+                  <li>Market Gravity exclusivo</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Entenda o pulso do mercado e aja no timing perfeito.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M19 7L21.4 15.6L30 18L21.4 20.4L19 29L16.6 20.4L8 18L16.6 15.6L19 7Z" fill="#1888F8" />
+                    <path d="M29.5 23L30.8 27.2L35 28.5L30.8 29.8L29.5 34L28.2 29.8L24 28.5L28.2 27.2L29.5 23Z" fill="#52ADFF" />
+                    <path d="M10.5 7.5L11.4 10.6L14.5 11.5L11.4 12.4L10.5 15.5L9.6 12.4L6.5 11.5L9.6 10.6L10.5 7.5Z" fill="#52ADFF" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Momentum Preditivo com Inteligência Artificial</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  A próxima geração de leitura de momentum está aqui:
+                </p>
+                <ul class="feature-list">
+                  <li>Random Forest Momentum</li>
+                  <li>Markov Chain Predictive Model</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Antecipe tendências com precisão de máquina.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="6" y="8" width="24" height="19" rx="3" stroke="#1888F8" stroke-width="2" />
+                    <path d="M11 22V17M16 22V14M21 22V18" stroke="#1888F8" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="28" cy="26" r="5" fill="#F2F4F8" stroke="#1888F8" stroke-width="2" />
+                    <path d="M31.8 29.8L35 33" stroke="#1888F8" stroke-width="2.2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Ferramentas de Market Maker</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Tenha acesso às métricas que <strong>movem o mercado institucional:</strong>
+                </p>
+                <ul class="feature-list">
+                  <li>Dealer Optimal Level</li>
+                  <li>Skewness Indicator</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Saiba onde os grandes players vão reagir e posicione-se antes deles.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="12" stroke="#1888F8" stroke-width="2" stroke-dasharray="4 3" />
+                    <path d="M15 13H25L20 20L25 27H15L20 20L15 13Z" stroke="#1888F8" stroke-width="2" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Liquidez e Decaimento de Opções</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Descubra onde está <strong>o dinheiro de verdade:</strong>
+                </p>
+                <ul class="feature-list">
+                  <li>Mapas de <strong>liquidez</strong> e velocidade de decaimento</li>
+                  <li>Identifique zonas de entrada e saída com precisão cirúrgica</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Eficiência máxima em cada trade.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="8" y="8" width="24" height="24" rx="6" stroke="#1888F8" stroke-width="2" />
+                    <text x="20" y="24.5" text-anchor="middle" fill="#1888F8" font-family="Inter, sans-serif" font-weight="800" font-size="13">AI</text>
+                    <path d="M20 4V7M20 33V36M4 20H7M33 20H36" stroke="#1888F8" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">AI Analyst Integrado</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Seu <strong>copiloto automatizado</strong> para decisões inteligentes:
+                </p>
+                <ul class="feature-list">
+                  <li>Recomendação automática de entry, take profit e stop-loss</li>
+                  <li>Baseado em <strong>Price Action + Opções</strong></li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Deixe a inteligência artificial refinar sua estratégia.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="20" cy="20" r="12.5" stroke="#1888F8" stroke-width="2" />
+                    <ellipse cx="20" cy="20" rx="6" ry="12.5" stroke="#1888F8" stroke-width="1.6" />
+                    <path d="M8.5 15.5H31.5M8.5 24.5H31.5" stroke="#1888F8" stroke-width="1.6" />
+                    <rect x="11" y="16.5" width="18" height="7" rx="2" fill="#F2F4F8" />
+                    <text x="20" y="21.8" text-anchor="middle" fill="#1888F8" font-family="Inter, sans-serif" font-weight="800" font-size="6.2">NEWS</text>
+                  </svg>
+                </div>
+                <h2 class="feature-title">Notícias Globais em Tempo Real</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Mantenha-se <strong>um passo à frente</strong> com um <strong>feed de notícias inteligente:</strong>
+                </p>
+                <ul class="feature-list">
+                  <li>Atualizações filtradas por impacto de mercado</li>
+                  <li>Reaja antes dos movimentos institucionais</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Informação é poder. E aqui, chega primeiro.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <rect x="7" y="7" width="8" height="8" rx="1.5" fill="#1888F8" />
+                    <rect x="16" y="7" width="8" height="8" rx="1.5" fill="#63B3FF" />
+                    <rect x="25" y="7" width="8" height="8" rx="1.5" fill="#B6DBFF" />
+                    <rect x="7" y="16" width="8" height="8" rx="1.5" fill="#63B3FF" />
+                    <rect x="16" y="16" width="8" height="8" rx="1.5" fill="#1888F8" />
+                    <rect x="25" y="16" width="8" height="8" rx="1.5" fill="#63B3FF" />
+                    <rect x="7" y="25" width="8" height="8" rx="1.5" fill="#B6DBFF" />
+                    <rect x="16" y="25" width="8" height="8" rx="1.5" fill="#63B3FF" />
+                    <rect x="25" y="25" width="8" height="8" rx="1.5" fill="#1888F8" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Heatmap Dinâmico e Profundo</h2>
+              </div>
+              <div class="feature-body">
+                <p class="feature-intro">
+                  Veja o mercado <strong>como um radar:</strong>
+                </p>
+                <ul class="feature-list">
+                  <li><strong>Gamma Flip, Delta Flip, Vanna Levels</strong> em visualizações interativas</li>
+                  <li>Candlesticks + Mapas de calor que mostram posicionamentos institucionais</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Transforme dados complexos em leitura visual instantânea.
+              </p>
+            </article>
+          </div>
+
+          <!-- Card 9 -->
+          <div class="col">
+            <article class="feature-card h-100">
+              <div class="feature-card-header">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <circle cx="17" cy="20" r="8.5" stroke="#1888F8" stroke-width="2" />
+                    <path d="M17 20L21.5 15.5" stroke="#1888F8" stroke-width="2" stroke-linecap="round" />
+                    <rect x="28" y="19" width="3" height="9" rx="1" fill="#1888F8" />
+                    <rect x="33" y="14" width="3" height="14" rx="1" fill="#52ADFF" />
+                    <circle cx="17" cy="20" r="1.8" fill="#1888F8" />
+                  </svg>
+                </div>
+                <h2 class="feature-title">Monitor de Sentimento Global</h2>
+              </div>
+              <div class="feature-body">
+                <ul class="feature-list mt-1">
+                  <li>Acompanhe <strong>VIX, Yields (TNX)</strong> e demais índices de risco</li>
+                  <li>Identifique mudanças de humor do mercado com antecedência</li>
+                </ul>
+              </div>
+              <p class="feature-footer mb-0">
+                Antecipe e proteja seu capital antes da virada.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 2: SHOWCASE DA PLATAFORMA (DARK) ==================== -->
+    <section id="plataforma" class="showcase-section py-5">
+      <div class="container py-lg-5 position-relative z-1">
+        <div class="text-center mb-5">
+          <h2 class="showcase-heading">A melhor e mais completa plataforma para Day trade</h2>
+        </div>
+
+        <div class="row g-5 align-items-center mb-5">
+          <!-- Top-Left: Gamma, Delta, Charm e Vanna 3D Stack -->
+          <div class="col-lg-6">
+            <p class="showcase-caption text-center mb-3">
+              Gamma, Delta, Charm e Vanna: O Poder Oculto do Fluxo Institucional
+            </p>
+            <div class="greeks-3d-stage">
+              <div class="greek-layer greek-layer-1">
+                <div class="mini-win-header"><span>GAMMA EXPOSURE</span><span class="badge-live">SPX 0DTE</span></div>
+                <canvas id="canvas-greek-1" width="220" height="170"></canvas>
+              </div>
+              <div class="greek-layer greek-layer-2">
+                <div class="mini-win-header"><span>DELTA FLOW</span><span class="text-info">+1.84B</span></div>
+                <canvas id="canvas-greek-2" width="220" height="170"></canvas>
+              </div>
+              <div class="greek-layer greek-layer-3">
+                <div class="mini-win-header"><span>CHARM DECAY</span><span class="text-warning">LIVE</span></div>
+                <canvas id="canvas-greek-3" width="220" height="170"></canvas>
+              </div>
+              <div class="greek-layer greek-layer-4">
+                <div class="mini-win-header"><span>VANNA PROFILE</span><span class="text-info">IV -1.2%</span></div>
+                <canvas id="canvas-greek-4" width="220" height="170"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-Right: Realistic Laptop Mockup with Multi-Pane Terminal -->
+          <div class="col-lg-6">
+            <div class="laptop-mockup mx-auto">
+              <div class="laptop-lid">
+                <div class="laptop-camera"></div>
+                <div class="laptop-screen">
+                  <div class="terminal-topbar">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="dot red"></span>
+                      <span class="dot yellow"></span>
+                      <span class="dot green"></span>
+                      <span class="terminal-title-sm ms-1">MacroTerminal Pro v4.2 — SPX / QQQ / VIX</span>
+                    </div>
+                    <span class="terminal-status"><span class="pulse-dot"></span> NY SESSION</span>
+                  </div>
+                  <div class="laptop-canvas-wrap">
+                    <canvas id="canvas-laptop-dashboard" width="560" height="315"></canvas>
+                    <div class="terminal-clock-overlay" id="terminal-clock">09:30:00</div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base">
+                <div class="laptop-notch"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-5 align-items-center pt-lg-2">
+          <!-- Bottom-Left: Heatmap 3D Perspective -->
+          <div class="col-lg-6">
+            <p class="showcase-caption text-center mb-3">
+              Heatmap de Fluxo das Opções: Visualize Claramente o Próximo Movimento
+            </p>
+            <div class="perspective-card perspective-left mx-auto">
+              <div class="terminal-mini-bar">
+                <span>OPTIONS LIQUIDITY HEATMAP • SPX 5850–5960</span>
+                <span class="text-warning">GAMMA WALL: 5920</span>
+              </div>
+              <canvas id="canvas-heatmap" width="520" height="290"></canvas>
+            </div>
+          </div>
+
+          <!-- Bottom-Right: AI Analyst 3D Perspective -->
+          <div class="col-lg-6">
+            <p class="showcase-caption text-center mb-3">
+              AI Analyst: Seu Analista Particular Durante a Sessão Americana
+            </p>
+            <div class="perspective-card perspective-right mx-auto">
+              <div class="terminal-mini-bar">
+                <span><i class="bi bi-cpu me-1 text-info"></i> AI ANALYST • LIVE SIGNAL</span>
+                <span class="badge bg-primary-subtle text-info border border-info-subtle">BULLISH BIAS 84%</span>
+              </div>
+              <div class="ai-panel-grid">
+                <div class="ai-panel-text">
+                  <div class="ai-signal-box mb-2">
+                    <div class="d-flex justify-content-between">
+                      <span>Entry Zone</span><strong>5894.50</strong>
+                    </div>
+                    <div class="d-flex justify-content-between text-info">
+                      <span>Take Profit</span><strong>5922.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between text-warning">
+                      <span>Stop Loss</span><strong>5883.25</strong>
+                    </div>
+                  </div>
+                  <p class="ai-note mb-2">
+                    <strong>Leitura Institucional:</strong> Forte absorção de Delta acima do Gamma Flip (5890). Dealers em regime de volatilidade comprimida favorecem rompimento até a parede de Calls em 5920.
+                  </p>
+                  <p class="ai-note mb-0 opacity-75">
+                    VIX em queda (-2.4%) + fluxo positivo de Vanna confirmam suporte comprador durante a janela das 10h30 EST.
+                  </p>
+                </div>
+                <div class="ai-panel-chart">
+                  <canvas id="canvas-ai-analyst" width="260" height="230"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 3: PLANO PROMOCIONAL VITALÍCIO ==================== -->
+    <section id="planos" class="pricing-section py-5">
+      <!-- Subtle dotted globe & trendline SVG background -->
+      <svg class="pricing-bg-svg" viewBox="0 0 1200 720" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g opacity="0.18" stroke="#60A5FA" stroke-width="1">
+          <circle cx="290" cy="360" r="240" stroke-dasharray="3 7" />
+          <circle cx="290" cy="360" r="185" stroke-dasharray="2 8" />
+          <ellipse cx="290" cy="360" rx="110" ry="240" stroke-dasharray="3 6" />
+          <ellipse cx="290" cy="360" rx="240" ry="90" stroke-dasharray="3 6" />
+        </g>
+        <g opacity="0.22" stroke="#94A3B8" stroke-width="1.5">
+          <polyline points="690,460 760,390 830,420 910,270 980,315 1090,170" />
+          <circle cx="760" cy="390" r="4" fill="#94A3B8" />
+          <circle cx="830" cy="420" r="4" fill="#94A3B8" />
+          <circle cx="910" cy="270" r="5" fill="#F59E0B" />
+          <circle cx="980" cy="315" r="4" fill="#94A3B8" />
+          <circle cx="1090" cy="170" r="5" fill="#60A5FA" />
+        </g>
+      </svg>
+
+      <div class="container py-lg-5 position-relative z-1 text-center">
+        <h2 class="pricing-headline mb-2">Plano Mensal com Preço Promocional Vitalício</h2>
+        <p class="pricing-guarantee mb-1">
+          <i class="bi bi-lock-fill text-warning me-1"></i> Garantia de Preço Vitalício
+        </p>
+        <p class="pricing-subtext mx-auto mb-5">
+          Assine agora e garanta o preço promocional mensal para sempre,<br class="d-none d-md-inline" />
+          desde que sua conta permaneça ativa.*
+        </p>
+
+        <div class="pricing-card-wrapper mx-auto">
+          <div class="pricing-card">
+            <h3 class="pricing-card-title mb-1">Acesso total</h3>
+            <p class="pricing-old-price mb-0">de <span>R$1.072</span> por:</p>
+            <div class="pricing-current-price mb-4">R$497</div>
+
+            <ul class="pricing-checklist text-start list-unstyled mx-auto mb-4">
+              <li>
+                <span class="check-badge"><i class="bi bi-check-lg"></i></span>
+                <span>Acesso à plataforma</span>
+              </li>
+              <li>
+                <span class="check-badge"><i class="bi bi-check-lg"></i></span>
+                <span>Sala de Premarket<br />(em Inglês e Português) por um mês</span>
+              </li>
+              <li>
+                <span class="check-badge"><i class="bi bi-check-lg"></i></span>
+                <span>Grupo VIP Macroterminal Insights</span>
+              </li>
+              <li>
+                <span class="check-badge"><i class="bi bi-check-lg"></i></span>
+                <span>Ebook “Macroeconomia Aplicada ao Day Trade”</span>
+              </li>
+            </ul>
+
+            <a
+              href="#contato"
+              id="btn-garantir-agora"
+              class="btn btn-cta-gold rounded-pill px-5 py-3 fw-bold"
+            >
+              Garantir agora
+            </a>
+          </div>
+
+          <p class="pricing-footnote mt-4 mb-0">
+            *Se o usuário cancelar a assinatura, ao retornar o preço voltará para o valor normal sem desconto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 4: AVALIAÇÕES (CARREGADAS DO MONGODB) ==================== -->
+    <section id="avaliacoes" class="testimonials-section py-5">
+      <div class="testimonials-bg-pattern" aria-hidden="true"></div>
+
+      <div class="container py-lg-5 position-relative z-1">
+        <div class="text-center mb-5">
+          <span class="section-pill-badge mb-3">Confiança</span>
+          <h2 class="testimonials-title mt-2">Profissionais que acreditam em nossas soluções</h2>
+        </div>
+
+        <!-- Status / Alerta dinâmico caso o MongoDB não esteja conectado -->
+        <div id="avaliacoes-status" class="d-none mb-4"></div>
+
+        <!-- Cards de avaliações vindos do MongoDB -->
+        <div id="avaliacoes-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+          <!-- Skeleton de carregamento inicial -->
+          <div class="col">
+            <div class="testimonial-card testimonial-skeleton h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="skeleton-circle"></div>
+                <div class="flex-grow-1">
+                  <div class="skeleton-line w-75 mb-2"></div>
+                  <div class="skeleton-line w-50"></div>
+                </div>
+              </div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-75"></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="testimonial-card testimonial-skeleton h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="skeleton-circle"></div>
+                <div class="flex-grow-1">
+                  <div class="skeleton-line w-75 mb-2"></div>
+                  <div class="skeleton-line w-50"></div>
+                </div>
+              </div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-75"></div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="testimonial-card testimonial-skeleton h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="skeleton-circle"></div>
+                <div class="flex-grow-1">
+                  <div class="skeleton-line w-75 mb-2"></div>
+                  <div class="skeleton-line w-50"></div>
+                </div>
+              </div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-100 mb-2"></div>
+              <div class="skeleton-line w-75"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão discreto para publicar nova avaliação no MongoDB -->
+        <div class="text-center mt-5">
+          <button
+            type="button"
+            class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold btn-open-review"
+            data-bs-toggle="modal"
+            data-bs-target="#modalAvaliacao"
+          >
+            <i class="bi bi-star-fill text-warning me-2"></i>Deixar minha avaliação
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO 5 (ÚLTIMA SEÇÃO): FORMULÁRIO DE CONTATO (MONGODB) ==================== -->
+    <section id="contato" class="contact-section py-5">
+      <div class="container py-lg-5 position-relative z-1">
+        <div class="row g-5 align-items-center">
+          <!-- Coluna Esquerda: Informações -->
+          <div class="col-lg-5 text-white">
+            <span class="contact-pill-badge mb-3">Contato</span>
+            <h2 class="contact-title mt-2 mb-3">
+              Fale com nossa equipe e comece a operar com dados institucionais
+            </h2>
+            <p class="contact-subtitle mb-4">
+              Tem dúvidas sobre o plano promocional vitalício, quer agendar uma demonstração da plataforma ou precisa de atendimento para mesa proprietária? Envie sua mensagem abaixo.
+            </p>
+
+            <div class="d-flex flex-column gap-3 contact-info-list">
+              <div class="contact-info-item">
+                <span class="contact-info-icon"><i class="bi bi-lightning-charge-fill"></i></span>
+                <div>
+                  <h3 class="h6 mb-0 fw-bold text-white">Atendimento Rápido</h3>
+                  <small class="text-white-50">Retorno em até 2 horas úteis durante o pregão americano</small>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <span class="contact-info-icon"><i class="bi bi-shield-check"></i></span>
+                <div>
+                  <h3 class="h6 mb-0 fw-bold text-white">Garantia de Preço Vitalício</h3>
+                  <small class="text-white-50">Bloqueie o valor promocional de R$497/mês enquanto ativo</small>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <span class="contact-info-icon"><i class="bi bi-headset"></i></span>
+                <div>
+                  <h3 class="h6 mb-0 fw-bold text-white">Onboarding Especializado</h3>
+                  <small class="text-white-50">Auxílio na leitura de Gamma, Vanna e Heatmap desde o 1º dia</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário Bootstrap salvo no MongoDB -->
+          <div class="col-lg-7">
+            <div class="contact-form-card">
+              <h3 class="h4 fw-bold text-white mb-1">Envie sua mensagem</h3>
+              <p class="text-white-50 small mb-4">
+                Preencha os campos abaixo. Seus dados são registrados com segurança para retornarmos o quanto antes.
+              </p>
+
+              <div id="contato-feedback" class="d-none mb-3" role="alert"></div>
+
+              <form id="form-contato" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contato-nome" class="form-label text-light small fw-semibold">
+                      Nome completo <span class="text-warning">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control contact-input"
+                      id="contato-nome"
+                      name="nome"
+                      placeholder="Ex.: Lucas Almeida"
+                      minlength="2"
+                      maxlength="120"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe seu nome completo (mínimo 2 caracteres).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contato-email" class="form-label text-light small fw-semibold">
+                      E-mail <span class="text-warning">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      class="form-control contact-input"
+                      id="contato-email"
+                      name="email"
+                      placeholder="voce@exemplo.com"
+                      required
+                    />
+                    <div class="invalid-feedback">Informe um endereço de e-mail válido.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contato-telefone" class="form-label text-light small fw-semibold">
+                      Telefone / WhatsApp
+                    </label>
+                    <input
+                      type="tel"
+                      class="form-control contact-input"
+                      id="contato-telefone"
+                      name="telefone"
+                      placeholder="(11) 99999-9999"
+                      maxlength="30"
+                    />
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contato-assunto" class="form-label text-light small fw-semibold">
+                      Assunto <span class="text-warning">*</span>
+                    </label>
+                    <select
+                      class="form-select contact-input"
+                      id="contato-assunto"
+                      name="assunto"
+                      required
+                    >
+                      <option value="" selected disabled>Selecione uma opção...</option>
+                      <option value="Quero garantir o Plano Vitalício (R$497/mês)">
+                        Quero garantir o Plano Vitalício (R$497/mês)
+                      </option>
+                      <option value="Solicitar demonstração da plataforma">
+                        Solicitar demonstração da plataforma
+                      </option>
+                      <option value="Dúvidas sobre ferramentas e dados">
+                        Dúvidas sobre ferramentas e dados
+                      </option>
+                      <option value="Atendimento institucional / Mesa proprietária">
+                        Atendimento institucional / Mesa proprietária
+                      </option>
+                      <option value="Outro assunto">Outro assunto</option>
+                    </select>
+                    <div class="invalid-feedback">Selecione o assunto do contato.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contato-mensagem" class="form-label text-light small fw-semibold">
+                      Mensagem <span class="text-warning">*</span>
+                    </label>
+                    <textarea
+                      class="form-control contact-input"
+                      id="contato-mensagem"
+                      name="mensagem"
+                      rows="4"
+                      placeholder="Conte como podemos ajudar você a elevar sua leitura de mercado..."
+                      minlength="5"
+                      maxlength="2000"
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback">Escreva uma mensagem com pelo menos 5 caracteres.</div>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <button
+                      type="submit"
+                      id="btn-enviar-contato"
+                      class="btn btn-cta-gold w-100 rounded-pill py-3 fw-bold d-flex align-items-center justify-content-center gap-2"
+                    >
+                      <span class="btn-label">Enviar mensagem</span>
+                      <i class="bi bi-send-fill btn-icon"></i>
+                      <span
+                        class="spinner-border spinner-border-sm d-none"
+                        role="status"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer py-4">
+    <div class="container py-2">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-5 text-center text-md-start">
+          <div class="footer-logo fw-black text-white">MACROTERMINAL</div>
+          <small class="footer-copy">© 2026 Todos os direitos reservados</small>
+        </div>
+        <div class="col-md-7">
+          <ul class="nav justify-content-center justify-content-md-end gap-3 gap-md-4 footer-links">
+            <li class="nav-item">
+              <a
+                class="nav-link p-0"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLegal"
+                data-legal-type="privacidade"
+              >
+                Política de Privacidade
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link p-0"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLegal"
+                data-legal-type="termos"
+              >
+                Termos de Serviço
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link p-0"
+                href="#"
+                data-bs-toggle="modal"
+                data-bs-target="#modalLegal"
+                data-legal-type="disclaimer"
+              >
+                Disclaimer
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: NOVA AVALIAÇÃO (SALVA NO MONGODB) ==================== -->
+  <div
+    class="modal fade"
+    id="modalAvaliacao"
+    tabindex="-1"
+    aria-labelledby="modalAvaliacaoLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-dark-glass">
+        <div class="modal-header border-secondary-subtle">
+          <h3 class="modal-title h5 fw-bold text-white" id="modalAvaliacaoLabel">
+            <i class="bi bi-star-fill text-warning me-2"></i>Publicar Avaliação
+          </h3>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Fechar"
+          ></button>
+        </div>
+        <form id="form-avaliacao" class="needs-validation" novalidate>
+          <div class="modal-body">
+            <div id="avaliacao-form-feedback" class="d-none mb-3" role="alert"></div>
+
+            <div class="mb-3">
+              <label for="aval-nome" class="form-label text-light small fw-semibold">
+                Seu nome <span class="text-warning">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control contact-input"
+                id="aval-nome"
+                name="nome"
+                placeholder="Ex.: Mariana Souza"
+                minlength="2"
+                maxlength="100"
+                required
+              />
+              <div class="invalid-feedback">Informe seu nome.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="aval-cargo" class="form-label text-light small fw-semibold">
+                Perfil / Atuação
+              </label>
+              <input
+                type="text"
+                class="form-control contact-input"
+                id="aval-cargo"
+                name="cargo"
+                placeholder="Ex.: Day Trader de Futuros e Opções"
+                maxlength="100"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="aval-nota" class="form-label text-light small fw-semibold">
+                Avaliação (1 a 5 estrelas) <span class="text-warning">*</span>
+              </label>
+              <select class="form-select contact-input" id="aval-nota" name="nota" required>
+                <option value="5" selected>★★★★★ — 5 Estrelas (Excelente)</option>
+                <option value="4">★★★★☆ — 4 Estrelas (Muito bom)</option>
+                <option value="3">★★★☆☆ — 3 Estrelas (Bom)</option>
+                <option value="2">★★☆☆☆ — 2 Estrelas (Regular)</option>
+                <option value="1">★☆☆☆☆ — 1 Estrela (Ruim)</option>
+              </select>
+            </div>
+
+            <div class="mb-2">
+              <label for="aval-comentario" class="form-label text-light small fw-semibold">
+                Seu comentário <span class="text-warning">*</span>
+              </label>
+              <textarea
+                class="form-control contact-input"
+                id="aval-comentario"
+                name="comentario"
+                rows="3"
+                placeholder="Compartilhe sua experiência com o MacroTerminal..."
+                minlength="10"
+                maxlength="600"
+                required
+              ></textarea>
+              <div class="invalid-feedback">O comentário precisa ter pelo menos 10 caracteres.</div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-outline-light rounded-pill px-4" data-bs-dismiss="modal">
+              Cancelar
+            </button>
+            <button
+              type="submit"
+              id="btn-enviar-avaliacao"
+              class="btn btn-cta-blue rounded-pill px-4 fw-semibold d-flex align-items-center gap-2"
+            >
+              <span class="btn-label">Publicar avaliação</span>
+              <span
+                class="spinner-border spinner-border-sm d-none"
+                role="status"
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEGAL (PRIVACIDADE / TERMOS / DISCLAIMER) ==================== -->
+  <div
+    class="modal fade"
+    id="modalLegal"
+    tabindex="-1"
+    aria-labelledby="modalLegalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-dark-glass">
+        <div class="modal-header border-secondary-subtle">
+          <h3 class="modal-title h5 fw-bold text-white" id="modalLegalTitle">Informações Legais</h3>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="modal"
+            aria-label="Fechar"
+          ></button>
+        </div>
+        <div class="modal-body text-light small" id="modalLegalBody"></div>
+        <div class="modal-footer border-secondary-subtle">
+          <button type="button" class="btn btn-cta-blue rounded-pill px-4" data-bs-dismiss="modal">
+            Entendi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Canvas Visuals & App Logic (Vanilla JS - ES Modules) -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
