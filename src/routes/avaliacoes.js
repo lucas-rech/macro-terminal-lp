@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { limitarAvaliacaoPorIp } from '../middlewares/avaliacaoIpLimit.js';
 import {
   criarAvaliacaoService,
   listarAvaliacoesService,
@@ -25,7 +26,10 @@ export async function listarAvaliacoes(req, res) {
 
 export async function criarAvaliacao(req, res) {
   try {
-    const novaAvaliacao = await criarAvaliacaoService(req.body);
+    const novaAvaliacao = await criarAvaliacaoService({
+      ...req.body,
+      ip: req.clientIp,
+    });
     return res.status(201).json({
       message: 'Avaliação publicada com sucesso!',
       data: novaAvaliacao,
@@ -47,6 +51,6 @@ export async function criarAvaliacao(req, res) {
 export function createAvaliacoesRouter() {
   const router = Router();
   router.get('/', listarAvaliacoes);
-  router.post('/', criarAvaliacao);
+  router.post('/', limitarAvaliacaoPorIp, criarAvaliacao);
   return router;
 }

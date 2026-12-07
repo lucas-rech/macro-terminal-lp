@@ -10,6 +10,16 @@
       "key": "baseUrl",
       "value": "https://macro-terminal-lp-production.up.railway.app",
       "type": "string"
+    },
+    {
+      "key": "adminUser",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -271,6 +281,21 @@
             }
           ],
           "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{adminUser}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "PUT",
             "header": [
               {
@@ -287,7 +312,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "precos"]
             },
-            "description": "Atualiza (ou cria via upsert) o documento ativo de preços na coleção `precos` do MongoDB."
+            "description": "Atualiza (ou cria via upsert) o documento ativo de preços na coleção `precos` do MongoDB. Requer Authorization Basic (`ADMIN_USER` / `ADMIN_PASSWORD`)."
           },
           "response": []
         }

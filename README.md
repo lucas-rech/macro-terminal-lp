@@ -17,6 +17,9 @@ macro-terminal-lp/
 ├── src/
 │   ├── config/
 │   │   └── database.js            # Conexão com o MongoDB via MongoClient
+│   ├── middlewares/
+│   │   ├── avaliacaoIpLimit.js    # Limite de 1 avaliação por IP em POST /api/avaliacoes
+│   │   └── basicAuth.js           # Authorization Basic em PUT /api/precos
 │   ├── models/
 │   │   ├── Avaliacao.js           # Estrutura do documento e acesso à coleção "avaliacoes"
 │   │   ├── Contato.js             # Estrutura do documento e acesso à coleção "contatos"
@@ -59,7 +62,10 @@ Edite o arquivo `.env` na raiz do projeto com a string de conexão do seu MongoD
 
 ```env
 PORT=3000
+MONGODB_DB_NAME=macro_terminal
 MONGODB_URI=mongodb://127.0.0.1:27017/macro_terminal
+ADMIN_USER=admin
+ADMIN_PASSWORD=sua_senha_segura
 ```
 
 ### 3. (Opcional) Popular avaliações iniciais manualmente
@@ -88,9 +94,9 @@ Acesse em: **http://localhost:3000**
 | Método | Rota | Descrição |
 | :--- | :--- | :--- |
 | `GET` | `/api/avaliacoes` | Lista os comentários de avaliação salvos na coleção `avaliacoes` |
-| `POST` | `/api/avaliacoes` | Salva uma nova avaliação na coleção `avaliacoes` |
+| `POST` | `/api/avaliacoes` | Salva uma nova avaliação na coleção `avaliacoes` *(limite de 1 por IP)* |
 | `GET` | `/api/contatos` | Lista os contatos salvos na coleção `contatos` |
-| `POST` | `/api/contatos` | Salva um novo envio do formulário na coleção `contatos` |
+| `POST` | `/api/contatos` | Salva um novo envio do formulário na coleção `contatos` *(e-mail limitado a 254 chars antes do regex)* |
 | `GET` | `/api/precos` | Retorna o preço original e promocional ativo da coleção `precos` |
-| `PUT` | `/api/precos` | Atualiza os preços (`oldPrice`, `newPrice`) na coleção `precos` |
+| `PUT` | `/api/precos` | Atualiza os preços (`oldPrice`, `newPrice`) na coleção `precos` *(requer Authorization Basic)* |
 | `GET` | `/api/health` | Verifica status do servidor e conexão com o MongoDB |

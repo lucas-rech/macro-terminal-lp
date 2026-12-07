@@ -5,7 +5,9 @@ import {
   insertContato,
 } from '../models/Contato.js';
 
-const EMAIL_REGEX = /^\S+@\S+\.\S+$/;
+export const MAX_EMAIL_LENGTH = 254;
+const MAX_RAW_EMAIL_INPUT = 320;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function createServiceError(statusCode, message) {
   const err = new Error(message);
@@ -13,18 +15,53 @@ function createServiceError(statusCode, message) {
   return err;
 }
 
+export function validarEmailSeguro(rawEmail) {
+  if (typeof rawEmail !== 'string') {
+    return { valido: false, email: '', erro: 'O e-mail é obrigatório.' };
+  }
+
+  // Bloqueia payloads excessivamente longos antes mesmo de trim/regex (proteção anti-ReDoS)
+  if (rawEmail.length > MAX_RAW_EMAIL_INPUT) {
+    return {
+      valido: false,
+      email: '',
+      erro: `O e-mail deve ter no máximo ${MAX_EMAIL_LENGTH} caracteres.`,
+    };
+  }
+
+  const email = rawEmail.trim().toLowerCase();
+
+  if (!email) {
+    return { valido: false, email: '', erro: 'O e-mail é obrigatório.' };
+  }
+
+  if (email.length > MAX_EMAIL_LENGTH) {
+    return {
+      valido: false,
+      email: '',
+      erro: `O e-mail deve ter no máximo ${MAX_EMAIL_LENGTH} caracteres.`,
+    };
+  }
+
+  if (!EMAIL_REGEX.test(email)) {
+    return { valido: false, email: '', erro: 'Informe um endereço de e-mail válido.' };
+  }
+
+  return { valido: true, email, erro: '' };
+}
+
 export function validarDadosContato(dados = {}) {
   const erros = [];
 
   const nome = typeof dados.nome === 'string' ? dados.nome.trim() : '';
-  const email = typeof dados.email === 'string' ? dados.email.trim().toLowerCase() : '';
+  const emailCheck = validarEmailSeguro(dados.email);
   const telefone = typeof dados.telefone === 'string' ? dados.telefone.trim() : '';
   const assunto = typeof dados.assunto === 'string' ? dados.assunto.trim() : '';
   const mensagem = typeof dados.mensagem === 'string' ? dados.mensagem.trim() : '';
 
   if (nome.length < 2) erros.push('O nome deve ter pelo menos 2 caracteres.');
   if (nome.length > 120) erros.push('O nome deve ter no máximo 120 caracteres.');
-  if (!EMAIL_REGEX.test(email)) erros.push('Informe um endereço de e-mail válido.');
+  if (!emailCheck.valido) erros.push(emailCheck.erro);
   if (telefone.length > 30) erros.push('O telefone deve ter no máximo 30 caracteres.');
   if (!assunto) erros.push('Selecione um assunto.');
   if (assunto.length > 120) erros.push('O assunto deve ter no máximo 120 caracteres.');
@@ -34,7 +71,7 @@ export function validarDadosContato(dados = {}) {
   return {
     valido: erros.length === 0,
     erros,
-    dadosLimpos: { nome, email, telefone, assunto, mensagem },
+    dadosLimpos: { nome, email: emailCheck.email, telefone, assunto, mensagem },
   };
 }
 

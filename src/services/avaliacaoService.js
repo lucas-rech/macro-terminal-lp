@@ -70,8 +70,13 @@ export async function criarAvaliacaoService(dados) {
     throw createServiceError(400, validacao.erros.join(' '));
   }
 
-  const documento = createAvaliacaoDocument(validacao.dadosLimpos);
-  return insertAvaliacao(documento);
+  const documento = createAvaliacaoDocument({
+    ...validacao.dadosLimpos,
+    ip: typeof dados.ip === 'string' ? dados.ip : '',
+  });
+  const salva = await insertAvaliacao(documento);
+  const { ip: _omittedIp, ...avaliacaoPublica } = salva;
+  return avaliacaoPublica;
 }
 
 export async function popularAvaliacoesIniciaisService(lista) {

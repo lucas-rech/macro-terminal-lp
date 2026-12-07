@@ -16,6 +16,9 @@ const publicDir = path.resolve(__dirname, '..', 'public');
 export function createApp() {
   const app = express();
 
+  // Necessário atrás de proxy reverso (ex.: Railway) para req.ip refletir o IP real do cliente
+  app.set('trust proxy', 1);
+
   app.use(cors());
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: true }));
