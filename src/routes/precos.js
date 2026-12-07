@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { basicAuthPrecos } from '../middlewares/basicAuth.js';
 import {
   atualizarPrecoService,
   buscarPrecoAtivoService,
@@ -47,6 +48,6 @@ export async function salvarPreco(req, res) {
 export function createPrecosRouter() {
   const router = Router();
   router.get('/', obterPreco);
-  router.put('/', salvarPreco);
+  router.put('/', basicAuthPrecos, salvarPreco);
   return router;
 }
